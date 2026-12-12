@@ -366,6 +366,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .ozet-izgara span{display:block;font-size:12.5px;font-weight:700}
 .ozet-izgara b{display:block;font:800 clamp(17px,4.4cqh,26px)/1.1 var(--bas);letter-spacing:-.02em;margin-top:3px}
 .ozet-izgara div.genis b{font-size:clamp(15px,3.7cqh,21px)}
+.ozet-izgara b.emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:clamp(22px,5.4cqh,32px);line-height:1}
+.ozet-izgara div{padding:clamp(7px,1.8cqh,12px) 12px}
 
 /* final */
 .final canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
@@ -943,20 +945,21 @@ ekle({id:"rehber",bg:"krem",cls:"ustte",html:`
 function rehberSay(){$("#rSay").textContent=`${Object.values(yapilan).filter(Boolean).length} / ${RDOLU} yapıldı`}
 
 FON=0;
-/* 26 özet */
+/* 26 özet: Hasan'ın seçtiği kutular [renk, etiket, değer, 1=yarım 2=tam, emoji mi] */
+const OZET_KUTU=()=>[
+  [R.pembe,"Mesaj",fmt(V.toplam),1],
+  [R.lime,"Birlikte",gunSayisi()+" gün",1],
+  [R.sari,"Ortak fotoğraf",fmt(V.gercek.fotograf),1],
+  [R.lila,"Yılın emojisi",V.emoji[0][0],1,1],
+  [R.mavi,"Yılın şarkısı",V.sarki.ad,2],
+  [R.turuncu,"En çok gidilen",V.en_cok_gidilen,2],
+  [R.krem,"Yılın en güzel günü",V.en_guzel_gun.gun,2],
+  [R.lime,"Telefonda en uzun konuşma",V.gercek.en_uzun_konusma,2]];
 ekle({id:"ozet",bg:"gece",cls:"ustte",html:`
   ${M("Özet","İşte bizim yılımız.","")}
   <div class="gorsel"><div class="ozet r" style="--i:2">
     <div class="ozet-ust"><img src="foto/02.jpg" alt=""><div><b>NAH Wrap26</b><span>Nehir &amp; Hasan</span></div></div>
-    <div class="ozet-izgara">
-      <div style="--c:${R.pembe}"><span>Mesaj</span><b>${fmt(V.toplam)}</b></div>
-      <div style="--c:${R.lime}"><span>Birlikte</span><b>${gunSayisi()} gün</b></div>
-      <div style="--c:${R.sari}"><span>Ortak fotoğraf</span><b>${fmt(V.gercek.fotograf)}</b></div>
-      <div style="--c:${R.lila}"><span>Konser · Sinema</span><b>${V.gercek.konser} · ${V.gercek.sinema}</b></div>
-      <div class="genis" style="--c:${R.mavi};color:${R.krem}"><span>Yılın şarkısı</span><b>${esc(V.sarki.ad)}</b></div>
-      <div class="genis" style="--c:${R.turuncu}"><span>En çok gidilen</span><b>${esc(V.en_cok_gidilen)}</b></div>
-      <div class="genis" style="--c:${R.krem};box-shadow:inset 0 0 0 2.5px ${R.siyah}"><span>Yılın en güzel günü</span><b>${esc(V.en_guzel_gun.gun)}</b></div>
-    </div>
+    <div class="ozet-izgara">${OZET_KUTU().map(([c,et,de,gen,em])=>`<div class="${gen===2?"genis":""}" style="--c:${c};${c===R.mavi?`color:${R.krem};`:""}${c===R.krem?`box-shadow:inset 0 0 0 2.5px ${R.siyah}`:""}"><span>${et}</span><b${em?' class="emo"':""}>${esc(de)}</b></div>`).join("")}</div>
   </div></div>`});
 
 /* 27 final */
@@ -1006,18 +1009,18 @@ async function kartCiz(o){
   if(o.birim){x.font=`800 ${sigdirYazi(x,o.birim,"800 {}px Unbounded",76,W-180)}px Unbounded`;yy+=120;x.fillText(o.birim,90,yy)}
   if(o.alt){x.font="500 48px 'DM Sans'";yy+=40;satirla(x,o.alt,W-180).forEach(l=>{yy+=66;x.fillText(l,90,yy)})}
   return cv}
-function ozetCiz(x){const W=1080,kx=80,ky=340,kw=W-160,g=kw-68,yar=(g-24)/2,h=176;
+function ozetCiz(x){const W=1080,kx=80,ky=300,kw=W-160,g=kw-68,yar=(g-24)/2,h=158;
   x.save();x.translate(W/2,1000);x.rotate(-.025);x.translate(-W/2,-1000);
-  x.fillStyle=R.krem;yuvarlak(x,kx,ky,kw,1200,64);x.fill();
+  x.fillStyle=R.krem;yuvarlak(x,kx,ky,kw,1255,64);x.fill();
   x.fillStyle=R.siyah;x.font="900 60px Unbounded";x.fillText("Bizim yılımız",kx+46,ky+108);
-  const H5=[[R.pembe,"Mesaj",fmt(V.toplam),1],[R.lime,"Birlikte",gunSayisi()+" gün",1],[R.sari,"Ortak fotoğraf",fmt(V.gercek.fotograf),1],[R.lila,"Konser · Sinema",`${V.gercek.konser} · ${V.gercek.sinema}`,1],
-    [R.mavi,"Yılın şarkısı",V.sarki.ad,2],[R.turuncu,"En çok gidilen",V.en_cok_gidilen,2],[R.krem,"Yılın en güzel günü",V.en_guzel_gun.gun,2]];
+  const H5=OZET_KUTU();
   let cx=kx+34,cy=ky+160,sutun=0;
-  H5.forEach(([c,et,de,gen])=>{const w=gen===2?g:yar;if(gen===2&&sutun){cx=kx+34;cy+=h+24;sutun=0}
+  H5.forEach(([c,et,de,gen,em])=>{const w=gen===2?g:yar;if(gen===2&&sutun){cx=kx+34;cy+=h+20;sutun=0}
     x.fillStyle=c;yuvarlak(x,cx,cy,w,h,40);x.fill();if(c===R.krem){x.lineWidth=6;x.strokeStyle=R.siyah;x.stroke()}
-    x.fillStyle=c===R.mavi?R.krem:R.siyah;x.font="700 34px 'DM Sans'";x.fillText(et,cx+34,cy+58);
-    x.font=`800 ${sigdirYazi(x,de,"800 {}px Unbounded",gen===2?58:66,w-68)}px Unbounded`;x.fillText(de,cx+32,cy+142);
-    if(gen===1&&!sutun){cx+=yar+24;sutun=1}else{cx=kx+34;cy+=h+24;sutun=0}});
+    x.fillStyle=c===R.mavi?R.krem:R.siyah;x.font=`700 ${sigdirYazi(x,et,"700 {}px 'DM Sans'",34,w-60,22)}px 'DM Sans'`;x.fillText(et,cx+34,cy+54);
+    if(em){x.font=`76px ${EMOJI_F}`;x.fillText(de,cx+30,cy+136)}
+    else{x.font=`800 ${sigdirYazi(x,de,"800 {}px Unbounded",gen===2?56:64,w-68,30)}px Unbounded`;x.fillText(de,cx+32,cy+128)}
+    if(gen===1&&!sutun){cx+=yar+24;sutun=1}else{cx=kx+34;cy+=h+20;sutun=0}});
   x.restore()}
 async function paylas(id){let cv;try{cv=await kartCiz(PAYLAS[id]())}catch(e){return}
   const blob=await new Promise(r=>cv.toBlob(r,"image/png")),ad=`nah-wrap26-${id}.png`,file=new File([blob],ad,{type:"image/png"});
