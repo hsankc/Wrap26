@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#140f3d">
-<title>Bizim 2026</title>
+<title>NAH Wrap26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* Bizim 2026 — Wrapped tarzı yıl sonu hikâyesi. Düz parlak renkler, kalın Unbounded başlıklar,
+/* NAH Wrap26 — Wrapped tarzı yıl sonu hikâyesi. Düz parlak renkler, kalın Unbounded başlıklar,
    dokunulan yerden renk patlamasıyla geçiş, müziğin vuruşuna göre zıplayan şekiller (--v).
    Captain = mavi, Berry = pembe. Fotoğraflar foto/ klasöründe. */
 :root{--pembe:#ff3d8b;--lime:#c6f432;--gece:#140f3d;--mavi:#2b2bff;--sari:#ffd23f;--turuncu:#ff6b1a;--lila:#b79cff;--krem:#fff3d6;--siyah:#121212;
@@ -105,7 +105,7 @@ img{-webkit-user-drag:none;user-select:none}
 .kapak-satir{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .kapak-kim{display:inline-block;margin:0 0 12px;padding:7px 14px;border-radius:99px;background:var(--krem);color:var(--siyah);font:800 14px var(--bas)}
 .kapak-baslik{margin:0;white-space:nowrap;font:900 clamp(48px,18.5cqw,90px)/.88 var(--bas);letter-spacing:-.045em;color:var(--krem)}
-.kapak-baslik .b2{display:block;color:var(--lime);text-shadow:.06em .06em 0 var(--pembe)}
+.kapak-baslik .b2{display:block;font-size:.78em;color:var(--lime);text-shadow:.06em .06em 0 var(--pembe)}
 .ch{display:inline-block}
 .slayt.on .ch{animation:harf .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--j)*55ms + 300ms)}
 @keyframes harf{from{opacity:0;transform:translateY(70%) rotate(12deg)}}
@@ -457,7 +457,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="hikaye" id="hikaye">
     <div class="ust">
       <div class="cubuklar" id="cubuklar"></div>
-      <div class="ust-satir"><span>BİZİM 2026</span>
+      <div class="ust-satir"><span>NAH WRAP26</span>
         <div class="ust-sag">
           <span class="parca-yaz" id="parcaYaz"></span>
           <button id="parcaBtn" type="button" aria-label="Sonraki müzik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5l11 7-11 7z"/><rect x="16.5" y="5" width="3.2" height="14" rx="1"/></svg></button>
@@ -549,7 +549,7 @@ ekle({id:"kapak",bg:"gece",cls:"kapak",sus:false,html:`
   <span class="cikartma" style="left:9%;top:31%;--r:-4deg;--i:2;background:${R.sari};color:${R.siyah}">31.12.2026</span>
   <div class="kapak-alt">
     <p class="kapak-kim r" style="--i:1">Nehir &amp; Hasan</p>
-    <h1 class="kapak-baslik"><span class="b1">${harfler("BİZİM")}</span><span class="b2">${harfler("2026",5)}</span></h1>
+    <h1 class="kapak-baslik"><span class="b1">${harfler("NAH")}</span><span class="b2">${harfler("WRAP26",3)}</span></h1>
     <p class="kapak-not r" style="--i:7">Sesini aç 🔊 · Ekrana dokun, başlasın</p>
   </div>
       <button class="baslat r" type="button" style="--i:5" aria-label="Başla">
@@ -562,12 +562,12 @@ ekle({id:"kapak",bg:"gece",cls:"kapak",sus:false,html:`
 ekle({id:"acilis",bg:"pembe",html:`
   <div class="gorsel"><div class="acilis-k">
     <svg class="halka-yazi" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="acilisYol" d="M100 100m-90 0a90 90 0 1 1 180 0a90 90 0 1 1-180 0"/></defs>
-      <text font-family="Unbounded" font-weight="800" font-size="13.5" fill="${R.siyah}"><textPath href="#acilisYol" textLength="560" lengthAdjust="spacing">NEHİR &amp; HASAN ✦ BİZİM 2026 ✦ NEHİR &amp; HASAN ✦ BİZİM 2026 ✦</textPath></text></svg>
+      <text font-family="Unbounded" font-weight="800" font-size="13.5" fill="${R.siyah}"><textPath href="#acilisYol" textLength="560" lengthAdjust="spacing">NEHİR &amp; HASAN ✦ NAH WRAP26 ✦ NEHİR &amp; HASAN ✦ NAH WRAP26 ✦</textPath></text></svg>
     <img src="foto/17.jpg" alt="">
     <span class="cikartma" style="left:-2%;bottom:8%;--r:-10deg;--i:2;background:${R.lime};color:${R.siyah}">2026</span>
     <span class="cikartma" style="right:-1%;top:6%;--r:9deg;--i:3;background:${R.sari};color:${R.siyah}">♥</span>
   </div></div>
-  ${M("Bizim 2026",esc(V.ad)+", 2026 bitti.",`19 Haziran’dan beri tam <b>${say(gunSayisi(),' data-sure="1800"')}</b> gün. Hadi bakalım neler yaptık.`)}`});
+  ${M("NAH Wrap26",esc(V.ad)+", 2026 bitti.",`19 Haziran’dan beri tam <b>${say(gunSayisi(),' data-sure="1800"')}</b> gün. Hadi bakalım neler yaptık.`)}`});
 
 /* 2 ilk buluşma */
 ekle({id:"bulusma",bg:"sari",html:`
@@ -947,7 +947,7 @@ FON=0;
 ekle({id:"ozet",bg:"gece",cls:"ustte",html:`
   ${M("Özet","İşte bizim yılımız.","")}
   <div class="gorsel"><div class="ozet r" style="--i:2">
-    <div class="ozet-ust"><img src="foto/02.jpg" alt=""><div><b>Bizim 2026</b><span>Nehir &amp; Hasan</span></div></div>
+    <div class="ozet-ust"><img src="foto/02.jpg" alt=""><div><b>NAH Wrap26</b><span>Nehir &amp; Hasan</span></div></div>
     <div class="ozet-izgara">
       <div style="--c:${R.pembe}"><span>Mesaj</span><b>${fmt(V.toplam)}</b></div>
       <div style="--c:${R.lime}"><span>Birlikte</span><b>${gunSayisi()} gün</b></div>
@@ -995,8 +995,8 @@ async function kartCiz(o){
   x.fillStyle=R[diger[0]];x.beginPath();x.arc(W-40,300,190,0,7);x.fill();
   x.save();x.translate(120,1560);x.rotate(.3);x.fillStyle=R[diger[2]];yildizCiz(x,150);x.restore();
   x.strokeStyle=R[diger[4%diger.length]];x.lineWidth=46;x.beginPath();x.arc(W-30,1420,118,0,7);x.stroke();
-  x.save();x.translate(W/2,1790);x.rotate(-.07);x.fillStyle=ink;x.fillRect(-W,-56,W*2,112);x.fillStyle=bg;x.font="800 48px Unbounded";x.textBaseline="middle";x.fillText("BİZİM 2026 ✦ ".repeat(7),-W+30,3);x.restore();
-  x.textBaseline="alphabetic";x.fillStyle=ink;x.font="800 46px Unbounded";x.fillText("BİZİM 2026",90,170);x.font="700 38px 'DM Sans'";x.fillText("Nehir & Hasan",90,226);
+  x.save();x.translate(W/2,1790);x.rotate(-.07);x.fillStyle=ink;x.fillRect(-W,-56,W*2,112);x.fillStyle=bg;x.font="800 48px Unbounded";x.textBaseline="middle";x.fillText("NAH WRAP26 ✦ ".repeat(7),-W+30,3);x.restore();
+  x.textBaseline="alphabetic";x.fillStyle=ink;x.font="800 46px Unbounded";x.fillText("NAH WRAP26",90,170);x.font="700 38px 'DM Sans'";x.fillText("Nehir & Hasan",90,226);
   if(o.ozet){ozetCiz(x);return cv}
   x.font="700 44px 'DM Sans'";const kw=x.measureText(o.k).width;x.fillStyle=ink;yuvarlak(x,90,560,kw+64,90,45);x.fill();x.fillStyle=bg;x.fillText(o.k,122,621);
   x.fillStyle=ink;let yy=700;
@@ -1020,7 +1020,7 @@ function ozetCiz(x){const W=1080,kx=80,ky=340,kw=W-160,g=kw-68,yar=(g-24)/2,h=17
     if(gen===1&&!sutun){cx+=yar+24;sutun=1}else{cx=kx+34;cy+=h+24;sutun=0}});
   x.restore()}
 async function paylas(id){let cv;try{cv=await kartCiz(PAYLAS[id]())}catch(e){return}
-  const blob=await new Promise(r=>cv.toBlob(r,"image/png")),ad=`bizim2026-${id}.png`,file=new File([blob],ad,{type:"image/png"});
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png")),ad=`nah-wrap26-${id}.png`,file=new File([blob],ad,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ad;document.body.appendChild(a);a.click();a.parentNode.removeChild(a);setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 window.__kart=async id=>(await kartCiz(PAYLAS[id]())).toDataURL("image/png");
